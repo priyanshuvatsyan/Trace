@@ -1,0 +1,204 @@
+/* Purpose: Styles the application header, date display, and action buttons. */
+.top-header {
+  height: 52px;
+  padding: 0 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-mobile-title,
+.header-menu-button,
+.header-profile,
+.mobile-workspace-navigation {
+  display: none;
+}
+
+.header-date {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #40575d;
+  font-size: 13px;
+}
+
+.header-date svg {
+  color: #5d746b;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-action {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #52665f;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.header-action:hover {
+  background: #f1f3ef;
+  color: #245736;
+}
+
+.header-profile {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #c8dfcb;
+  border-radius: 50%;
+  background: #e8f3e8;
+  color: #34774d;
+  cursor: default;
+}
+
+.theme-dark .top-header {
+  background: #1a1c1a;
+  border-bottom-color: #343934;
+}
+
+.theme-dark .header-date,
+.theme-dark .header-action {
+  color: #adb6ac;
+}
+
+.theme-dark .header-action:hover {
+  background: #292d29;
+  color: #aed1bd;
+}
+
+.theme-dark .header-profile {
+  border-color: #3e5c46;
+  background: #243329;
+  color: #b5d9bd;
+}
+
+@media (max-width: 760px) {
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: auto;
+    min-height: 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 10px;
+    padding: 0 14px;
+  }
+
+  .header-mobile-title {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-mobile-title strong {
+    overflow: hidden;
+    color: var(--text);
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-menu-button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .header-menu-button:hover {
+    background: var(--surface-muted);
+  }
+
+  .header-date {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 3px;
+  }
+
+  .header-action {
+    width: 34px;
+    height: 36px;
+  }
+
+  .header-profile {
+    display: grid;
+  }
+
+  .mobile-workspace-navigation {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+    padding: 0;
+    border-top: 1px solid transparent;
+  }
+
+  .mobile-workspace-navigation.is-open {
+    display: grid;
+    padding: 8px 0 10px;
+    border-top-color: var(--border);
+  }
+
+  .mobile-nav-link {
+    min-width: 0;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .mobile-nav-link svg {
+    flex: 0 0 auto;
+    color: #52665f;
+  }
+
+  .mobile-nav-link.active {
+    background: #dfeadd;
+    color: #245736;
+    font-weight: 600;
+  }
+
+  .mobile-nav-link.active svg {
+    color: #367747;
+  }
+
+  .theme-dark .mobile-nav-link.active {
+    background: #2a332d;
+    color: #aed1bd;
+  }
+
+  .theme-dark .mobile-nav-link,
+  .theme-dark .mobile-nav-link svg {
+    color: #a5ada4;
+  }
+
+  .theme-dark .mobile-nav-link.active svg {
+    color: #aed1bd;
+  }
+}

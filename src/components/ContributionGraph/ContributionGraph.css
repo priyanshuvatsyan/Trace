@@ -1,0 +1,169 @@
+/* Purpose: Styles the shared contribution heatmap and its compact Today-page variant. */
+.contribution-scroll {
+  overflow-x: auto;
+  padding: 1px 0 8px;
+}
+
+.contribution-layout {
+  width: max-content;
+  min-width: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.contribution-weekday-labels {
+  flex: 0 0 24px;
+  display: grid;
+  grid-template-rows: repeat(7, 16px);
+  gap: 4px;
+  padding-top: 22px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.contribution-graph {
+  --week-count: 53;
+}
+
+.contribution-month-labels,
+.contribution-cells {
+  display: grid;
+  grid-template-columns: repeat(var(--week-count), 16px);
+  column-gap: 4px;
+}
+
+.contribution-month-labels {
+  height: 22px;
+  align-items: start;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.contribution-cells {
+  grid-template-rows: repeat(7, 16px);
+  row-gap: 4px;
+}
+
+.activity-cell {
+  width: 16px;
+  height: 16px;
+  display: block;
+  border: 0;
+  border-radius: 4px;
+  background: #e5ebe4;
+}
+
+.activity-cell.level-1 { background: #d0e8d2; }
+.activity-cell.level-2 { background: #a7d8ad; }
+.activity-cell.level-3 { background: #6fba7d; }
+.activity-cell.level-4 { background: #267d43; }
+.activity-cell.rest-day { background: #f4a84b; outline: 1px solid #d99038; outline-offset: -1px; }
+.activity-cell.bonus-day { background: #9a79cf; outline: 1px solid #8061b6; outline-offset: -1px; }
+.activity-cell.future { background: #e5ebe4; }
+.activity-cell.outside-period { background: transparent; }
+
+.contribution-legend {
+  min-height: 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.contribution-scale {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.contribution-scale span {
+  margin: 0 2px;
+}
+
+.contribution-scale .activity-cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.contribution-scroll-compact {
+  max-width: 100%;
+  padding-bottom: 0;
+}
+
+.contribution-layout-compact {
+  width: max-content;
+  min-width: 0;
+  gap: 0;
+}
+
+.contribution-graph-compact .contribution-cells {
+  grid-template-columns: repeat(var(--week-count), 10px);
+  grid-template-rows: repeat(7, 10px);
+  column-gap: 3px;
+  row-gap: 3px;
+}
+
+.contribution-graph-compact .activity-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.contribution-layout-overview {
+  gap: 10px;
+}
+
+.contribution-layout-overview .contribution-weekday-labels {
+  flex-basis: 24px;
+  grid-template-rows: repeat(7, 15px);
+  gap: 3px;
+  padding-top: 22px;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.contribution-graph-overview .contribution-month-labels,
+.contribution-graph-overview .contribution-cells {
+  grid-template-columns: repeat(var(--week-count), 15px);
+  column-gap: 3px;
+}
+
+.contribution-graph-overview .contribution-month-labels {
+  height: 22px;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.contribution-graph-overview .contribution-cells {
+  grid-template-rows: repeat(7, 15px);
+  row-gap: 3px;
+}
+
+.contribution-graph-overview .activity-cell {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+
+.theme-dark .activity-cell { background: #343934; }
+.theme-dark .activity-cell.level-1 { background: #355b3c; }
+.theme-dark .activity-cell.level-2 { background: #477a51; }
+.theme-dark .activity-cell.level-3 { background: #60996a; }
+.theme-dark .activity-cell.level-4 { background: #83b88d; }
+.theme-dark .activity-cell.future { background: #343934; }
+.theme-dark .activity-cell.outside-period { background: transparent; }
+.theme-dark .activity-cell.rest-day { background: #c77a32; outline-color: #dda158; }
+.theme-dark .activity-cell.bonus-day { background: #a68ad1; outline-color: #cbb9ea; }
+
+@media (max-width: 620px) {
+  .contribution-legend { align-items: flex-start; flex-direction: column; }
+}

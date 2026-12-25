@@ -1,0 +1,54 @@
+/* Purpose: Defines shared theme tokens and the main application layout. */
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #243b35;
+  background: #f8f9f6;
+  font-synthesis: none;
+  --page-bg: #f8f9f6;
+  --surface: #ffffff;
+  --surface-muted: #f4f7f2;
+  --border: #dbe1d7;
+  --text: #243b35;
+  --text-muted: #52665e;
+  --accent: #75b08b;
+}
+
+:root.theme-dark {
+  color-scheme: dark;
+  --page-bg: #151715;
+  --surface: #202320;
+  --surface-muted: #292d29;
+  --border: #343934;
+  --text: #f1f3ef;
+  --text-muted: #abb3aa;
+  --accent: #99c6ad;
+  color: var(--text);
+  background: var(--page-bg);
+}
+body { margin: 0; min-width: 320px; }
+button, a { font: inherit; }
+.app-shell { display: flex; min-height: 100vh; background: var(--page-bg); }
+.main-content { flex: 1; min-width: 0; }
+.page-area { padding: 24px 32px 48px; }
+
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+  .sidebar { display: none; }
+  .main-content { width: 100%; }
+  .page-area { padding: 20px 16px calc(36px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 400px) {
+  .page-area { padding-right: 12px; padding-left: 12px; }
+}
