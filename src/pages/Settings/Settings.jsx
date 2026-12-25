@@ -53,6 +53,12 @@ function formatCheckedInAt(value) {
   return Number.isNaN(date.getTime()) ? '' : date.toISOString()
 }
 
+function supportsNotifications() {
+  return typeof Notification !== 'undefined'
+    && typeof navigator !== 'undefined'
+    && 'serviceWorker' in navigator
+}
+
 function escapeCsv(value) {
   let text = String(value ?? '')
   if (/^\s*[=+\-@]/.test(text)) text = `'${text}`
@@ -191,7 +197,7 @@ export default function Settings() {
     error: recordsError,
   } = useActivityRecords(HISTORY_START_DATE, todayKey)
   const [notificationPermission, setNotificationPermission] = useState(() => (
-    typeof Notification === 'undefined' ? 'unsupported' : Notification.permission
+    supportsNotifications() ? Notification.permission : 'unsupported'
   ))
   const [notice, setNotice] = useState('')
   const [actionError, setActionError] = useState('')
@@ -215,7 +221,7 @@ export default function Settings() {
   async function requestNotificationPermission() {
     setNotice('')
     setActionError('')
-    if (typeof Notification === 'undefined') {
+    if (!supportsNotifications()) {
       setNotificationPermission('unsupported')
       setNotice('This browser does not support notifications.')
       return
@@ -232,14 +238,16 @@ export default function Settings() {
     }
   }
 
-  function testNotification() {
+  async function testNotification() {
     setNotice('')
-    if (notificationPermission !== 'granted' || typeof Notification === 'undefined') {
+    if (notificationPermission !== 'granted' || !supportsNotifications()) {
       setActionError('Grant browser notification permission before sending a test.')
       return
     }
     try {
-      new Notification('Trace reminder preview', {
+      await navigator.serviceWorker.register('/sw.js')
+      const registration = await navigator.serviceWorker.ready
+      await registration.showNotification('Trace reminder preview', {
         body: 'A small check-in can keep your week moving.',
         icon: '/favicon.png',
       })
